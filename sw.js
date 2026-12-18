@@ -2,8 +2,8 @@
    Pictures and fonts: from the phone first (they rarely change; bump VERSION when they do).
    Page, prices and code: from the network first, so price changes show; the phone copy is used
    if the network is down or slower than 4 seconds. Same-origin GET only; nothing else is touched. */
-const VERSION = 'tarboush-v1';
-const CORE = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'data.js?v=1', 'fonts/tm-Regular.woff2', 'fonts/tm-Bold.woff2', 'img/cover.webp', 'assets/logo.webp'];
+const VERSION = 'tarboush-v2';
+const CORE = ['./', 'index.html', 'styles.css?v=2', 'app.js?v=2', 'data.js?v=2', 'fonts/tm-Regular.woff2', 'fonts/tm-Bold.woff2', 'img/cover.webp', 'assets/logo.webp'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

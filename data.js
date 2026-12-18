@@ -30,7 +30,7 @@ window.RESTAURANT = {
   },
   categories: [
     {
-      id: 'offers', name: 'العروض', img: 'img/offer-newyear.webp', desc: 'عروض طربوش للّمة، وكل عرض بسعر واحد.',
+      id: 'offers', name: 'العروض', featured: true, img: 'img/offer-newyear.webp', desc: 'عروض طربوش للّمة، وكل عرض بسعر واحد.',
       items: [
         { id: 'offer-newyear', name: 'عرض راس السنة', img: 'img/offer-newyear.webp', tall: true, qtyLabel: 'كم عرض تريد؟',
           desc: '2 بيتزا دجاج، 1 زنكر، 1 ريزو، 1 بركر، صلصات، طبق فنكر، وبطل ببسي.', price: 15000 },

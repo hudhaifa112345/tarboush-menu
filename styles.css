@@ -357,3 +357,16 @@ textarea.inp{min-height:82px;resize:none}
 /* Logo stand-in for a dish with no picture yet */
 img.ph{object-fit:contain!important;background:var(--logo-bg);padding:10%}
 .credit{margin:28px 16px 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+
+/* ---------- Featured category (offers): a warm gold edge and a slow light sweep over the picture.
+   The sweep runs down the cards one after another, then rests ~6s. Transform only, off for reduced motion. ---------- */
+.card.feat{border:1.5px solid color-mix(in srgb,var(--logo-bg) 70%,transparent);background:linear-gradient(165deg,var(--card) 55%,var(--tint));box-shadow:0 8px 22px -12px color-mix(in srgb,var(--logo-bg) 70%,transparent)}
+.card.feat .price{font-size:17px}
+.card.feat .pic{position:relative}
+.card.feat .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(120%);animation:shine 7s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+.card.feat:nth-child(2) .pic::after{animation-delay:1.55s}
+.card.feat:nth-child(3) .pic::after{animation-delay:1.9s}
+.card.feat:nth-child(4) .pic::after{animation-delay:2.25s}
+@keyframes shine{0%{transform:translateX(120%)}16%,100%{transform:translateX(-120%)}}
+.cats-row a.feat img{box-shadow:0 0 0 2px var(--logo-bg)}
+@media (prefers-reduced-motion:reduce){.card.feat .pic::after{animation:none;display:none}}

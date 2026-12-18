@@ -148,13 +148,13 @@
   const img = (src, w, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`
     : R.logo ? `<img class="ph" src="${esc(R.logo)}" alt="" width="${w}" height="${w}" loading="lazy" decoding="async">` : '';
 
-  $('#cats-row').innerHTML = R.categories.map((c) => `<a href="#c-${esc(c.id)}" data-cat="${esc(c.id)}">${img(thumb(c.img), 34)}<span>${esc(c.name)}</span></a>`).join('');
+  $('#cats-row').innerHTML = R.categories.map((c) => `<a href="#c-${esc(c.id)}" data-cat="${esc(c.id)}"${c.featured ? ' class="feat"' : ''}>${img(thumb(c.img), 34)}<span>${esc(c.name)}</span></a>`).join('');
   $('#menu').innerHTML = R.categories.map((c) => `
     <section class="sec" id="c-${esc(c.id)}" aria-labelledby="h-${esc(c.id)}">
       <div class="sec-h"><h2 id="h-${esc(c.id)}">${esc(c.name)}</h2>${c.items.length > 1 ? `<span class="cnt">${count(c.items.length)}</span>` : ''}</div>
       ${c.desc ? `<p class="sd">${esc(c.desc)}</p>` : ''}
       <div class="list">${c.items.map((it) => `
-        <article class="card${it.variants ? ' has-v' : ''}" data-id="${esc(it.id)}" data-text="${esc([it.name, it.desc, ...(it.variants || []).map((x) => x.name)].join(' ').toLowerCase())}">
+        <article class="card${it.variants ? ' has-v' : ''}${c.featured ? ' feat' : ''}" data-id="${esc(it.id)}" data-text="${esc([it.name, it.desc, ...(it.variants || []).map((x) => x.name)].join(' ').toLowerCase())}">
           ${it.ask ? `<a class="card-main" href="https://wa.me/${R.whatsapp}?text=${encodeURIComponent(`مرحبا، أريد أستفسر عن ${it.name}`)}" target="_blank" rel="noopener">` : `<button type="button" class="card-main" data-open="${esc(it.id)}" aria-label="${esc(it.name)}">`}
             <span class="txt"><span class="nm">${esc(it.name)}${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}</span>${it.desc ? `<span class="desc">${esc(it.desc)}</span>` : ''}<span class="pr-row">${priceHtml(it)}</span></span>
             <span class="pic">${img(thumb(it.img), 104)}</span>
